@@ -1,0 +1,22 @@
+# Système
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Fichiers temporaires et sauvegardes eNSP
+*.tmp
+*.bak
+*.log
+
+# Captures de paquets Wireshark (souvent volumineuses)
+*.pcap
+*.pcapng
+
+# Brouillons locaux
+brouillon/
