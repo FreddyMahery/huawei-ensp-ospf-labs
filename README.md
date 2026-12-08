@@ -109,13 +109,15 @@ huawei-ensp-ospf-labs/
 
 ## Lien avec ma recherche de mémoire
 
-Mon sujet de mémoire de Master MISA est en cours de définition. Il s'inscrira dans l'application de l'informatique et de l'intelligence artificielle aux réseaux de télécommunications.
+**L'informatique et l'IA au service des télécommunications.** J'ai commencé par les télécommunications, puis j'ai étudié l'informatique, la statistique appliquée et l'intelligence artificielle en Master MISA. Mon sujet de mémoire est en cours de définition : je cherche un stage de mémoire à Madagascar pour appliquer ces connaissances aux réseaux et aux télécoms.
 
-Ces labs en constituent la base pratique :
+Ces labs, réalisés seul en Master 1 MISA, en sont la base pratique :
 
 - Ils m'ont permis de maîtriser le fonctionnement d'un réseau routé réel (Huawei VRP, OSPF multi-area) et de comparer concrètement routage statique et routage dynamique : 834 routes manuelles contre 66 déclarations OSPF, et une reprise automatique après la coupure d'un lien.
 - Ils produisent le type de données qu'une approche fondée sur l'IA exploite : tables de routage, LSDB, états des voisins, événements de panne et de convergence.
 - Ils forment un banc d'essai reproductible (fichiers eNSP fournis) pour tester ensuite des scripts d'automatisation ou des modèles de détection d'anomalies et de prédiction de pannes.
+
+**Ce que j'ai appris :** organiser un grand réseau en zones ; un plan d'adressage lisible facilite le dépannage ; vérifier la configuration enregistrée, pas seulement le schéma.
 
 ## Auteur
 
