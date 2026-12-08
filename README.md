@@ -109,10 +109,14 @@ huawei-ensp-ospf-labs/
 
 ## Lien avec ma recherche de mémoire
 
-> **À COMPLÉTER** — texte provisoire.
->
-> Ces deux labs constituent la base pratique de mon travail de mémoire. Ils m'ont permis de comparer concrètement le routage statique et le routage dynamique (charge de configuration, tolérance aux pannes, temps de convergence) sur un réseau à l'échelle d'un pays. *Préciser ici le sujet du mémoire, la question de recherche, et ce que ces labs apportent (mesures, scénarios, limites observées).*
+Mon sujet de mémoire de Master MISA est en cours de définition. Il s'inscrira dans l'application de l'informatique et de l'intelligence artificielle aux réseaux de télécommunications.
+
+Ces labs en constituent la base pratique :
+
+- Ils m'ont permis de maîtriser le fonctionnement d'un réseau routé réel (Huawei VRP, OSPF multi-area) et de comparer concrètement routage statique et routage dynamique : 834 routes manuelles contre 66 déclarations OSPF, et une reprise automatique après la coupure d'un lien.
+- Ils produisent le type de données qu'une approche fondée sur l'IA exploite : tables de routage, LSDB, états des voisins, événements de panne et de convergence.
+- Ils forment un banc d'essai reproductible (fichiers eNSP fournis) pour tester ensuite des scripts d'automatisation ou des modèles de détection d'anomalies et de prédiction de pannes.
 
 ## Auteur
 
-À compléter.
+**Freddy MAHERY NOMENA**, étudiant en Master MISA. Je m'intéresse à l'application de l'informatique et de l'intelligence artificielle aux réseaux de télécommunications.
