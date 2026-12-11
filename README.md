@@ -2,7 +2,7 @@
 
 Deux labs réseau réalisés sur le simulateur Huawei eNSP, accompagnés de quatre fiches de cours.
 Le projet 1 construit un triangle de trois routeurs en routage statique redondant (ECMP, routes flottantes, test de panne).
-Le projet 2 passe à l'échelle : un réseau national de 25 routeurs en OSPF multi-area, avec diagnostic d'une area isolée et mesure de la reconvergence.
+Le projet 2 passe à l'échelle : un réseau national de 25 routeurs en OSPF multi-area, avec diagnostic d'une area isolée et observation de la reconvergence après une coupure (chemin recalculé ; la durée n'a pas été chronométrée).
 
 ## Compétences démontrées
 
