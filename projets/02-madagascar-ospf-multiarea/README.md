@@ -38,7 +38,7 @@ Ce que le projet démontre :
 - découper un réseau en areas et configurer des **ABR** ;
 - lire les **voisins** OSPF, l'élection **DR/BDR**, la **LSDB** et les **LSA de type 3** ;
 - diagnostiquer une **area isolée** (ABR sans OSPF) puis la réparer ;
-- mesurer la **reconvergence automatique** après la coupure d'un lien du backbone.
+- constater la **reconvergence automatique** après la coupure d'un lien du backbone (nouveau chemin et nouveau coût ; la durée n'a pas été chronométrée).
 
 ## 2. Pourquoi le statique a été abandonné
 
