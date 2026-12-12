@@ -2,7 +2,7 @@
 
 Deux labs réseau réalisés sur le simulateur Huawei eNSP, accompagnés de quatre fiches de cours.
 Le projet 1 construit un triangle de trois routeurs en routage statique redondant (ECMP, routes flottantes, test de panne).
-Le projet 2 passe à l'échelle : un réseau national de 25 routeurs en OSPF multi-area, avec diagnostic d'une area isolée et observation de la reconvergence après une coupure (chemin recalculé ; la durée n'a pas été chronométrée).
+Le projet 2 passe à l'échelle : un réseau national de 25 routeurs en OSPF multi-area, avec vérification de chaque ABR et observation de la reconvergence après la coupure d'un lien du backbone (nouveau chemin constaté au `tracert`).
 
 ## Compétences démontrées
 
@@ -16,7 +16,7 @@ Le projet 2 passe à l'échelle : un réseau national de 25 routeurs en OSPF mul
 | **ABR** | 5 ABR, vérification avec `display ospf brief` et `display ospf abr-asbr` | [Projet 2](projets/02-madagascar-ospf-multiarea/README.md#73-rôle-des-abr) |
 | **LSDB et LSA type 3** | Lecture de la LSDB : LSA Router, Network et 31 Sum-Net venues de l'ABR | [Projet 2, P2-11](projets/02-madagascar-ospf-multiarea/README.md#p2-11--lsdb-de-r1-et-lsa-de-type-3) |
 | **Convergence** | Coupure d'un lien du backbone, nouveau chemin calculé sans intervention | [Projet 2](projets/02-madagascar-ospf-multiarea/README.md#74-convergence-après-la-coupure-du-lien-r21-r25) |
-| **Diagnostic** | Area isolée par un ABR sans OSPF, arbre de dépannage, `ping`, `tracert` | [Projet 2](projets/02-madagascar-ospf-multiarea/README.md#72-area-4-isolée-puis-réparée), [Fiche 04](docs/04-ospf-configuration-verification.md#4-arbre-de-dépannage--pourquoi-mes-voisins-ne-montent-pas-) |
+| **Dépannage** | Arbre de dépannage OSPF (voisins, areas, ABR), vérification de bout en bout avec `ping` et `tracert` | [Projet 2](projets/02-madagascar-ospf-multiarea/README.md#72-area-4-raccordée-par-son-abr), [Fiche 04](docs/04-ospf-configuration-verification.md#4-arbre-de-dépannage--pourquoi-mes-voisins-ne-montent-pas-) |
 
 ## Parcours
 
@@ -43,7 +43,7 @@ flowchart LR
 | # | Projet | Routeurs | Notions clés | Captures |
 | --- | --- | --- | --- | --- |
 | 1 | [Trois routeurs en routage statique redondant](projets/01-trois-routeurs-statique/README.md) | 3 | Routes statiques, ECMP, routes flottantes, panne et rétablissement | 10 |
-| 2 | [Réseau national Madagascar en OSPF multi-area](projets/02-madagascar-ospf-multiarea/README.md) | 25 | Area 0 et 5 areas, ABR, LSDB, LSA type 3, area isolée, convergence | 16 |
+| 2 | [Réseau national Madagascar en OSPF multi-area](projets/02-madagascar-ospf-multiarea/README.md) | 25 | Area 0 et 5 areas, ABR, LSDB, LSA type 3, convergence | 16 |
 
 ## Fiches de cours
 
