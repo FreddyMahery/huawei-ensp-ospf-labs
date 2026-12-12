@@ -92,7 +92,7 @@ flowchart LR
 Règles à respecter :
 
 - Les deux extrémités d'un lien doivent déclarer ce lien dans la **même area**.
-- Chaque area non backbone doit toucher l'area 0 par au moins un ABR (sinon, elle est isolée : c'est la panne étudiée dans le projet 2 avec R17).
+- Chaque area non backbone doit toucher l'area 0 par au moins un ABR (sinon, elle est isolée : c'est le rôle de R17 dans le projet 2).
 
 ## 3. Commandes de vérification
 
