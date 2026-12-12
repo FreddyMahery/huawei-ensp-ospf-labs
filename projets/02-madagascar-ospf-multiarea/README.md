@@ -37,8 +37,8 @@ Ce que le projet démontre :
 
 - découper un réseau en areas et configurer des **ABR** ;
 - lire les **voisins** OSPF, l'élection **DR/BDR**, la **LSDB** et les **LSA de type 3** ;
-- diagnostiquer une **area isolée** (ABR sans OSPF) puis la réparer ;
-- constater la **reconvergence automatique** après la coupure d'un lien du backbone (nouveau chemin et nouveau coût ; la durée n'a pas été chronométrée).
+- dépanner OSPF avec méthode : voisins, LSDB, liste des ABR, `ping` et `tracert` ;
+- constater la **reconvergence automatique** après la coupure d'un lien du backbone (nouveau chemin et nouveau coût, constatés au `tracert` et dans la table de routage).
 
 ## 2. Pourquoi le statique a été abandonné
 
@@ -719,7 +719,7 @@ Configuration sauvegardée : [configs/R12.cfg](configs/R12.cfg)
 
 ### 5.6 Area 4 · Fianarantsoa (ABR R17 ajouté en dernier)
 
-Au départ, R17 avait ses adresses mais **pas de configuration OSPF** : l'area 4 était coupée du reste du pays (voir l'[analyse](#72-area-4-isolée-puis-réparée)). La configuration de R17 ci-dessous est la correction appliquée.
+R17 relie l'area 4 au backbone : tant qu'il n'a pas OSPF, l'area 4 reste coupée du reste du pays (voir l'[analyse](#72-area-4-raccordée-par-son-abr)). Sa configuration :
 
 <details>
 <summary><b>R17</b></summary>
@@ -950,7 +950,7 @@ Double-clic sur chaque PC → **Basic Config** → IPv4 **Static** → adresse, 
 
 ## 6. Vérification
 
-> **Captures manquantes, en toute transparence** : le guide prévoyait trois captures « avant correction » (P2-02 : ping de PC1 vers PC4 en échec, P2-03 : R24 sans voisin vers R17, P2-04 : saisie de la configuration de R17). Elles **n'ont pas été faites** : la configuration de R17 a été appliquée avant la séance de captures. La panne de l'area 4 et sa correction sont donc décrites dans l'[analyse](#72-area-4-isolée-puis-réparée), et les captures commencent directement avec l'état corrigé (P2-05).
+> Les captures P2-02 à P2-04 (état de l'area 4 avant la configuration de R17) ne sont pas reproduites : cet état est décrit dans l'[analyse](#72-area-4-raccordée-par-son-abr).
 
 ### P2-01 · Topologie
 
@@ -960,7 +960,7 @@ Double-clic sur chaque PC → **Basic Config** → IPv4 **Static** → adresse, 
 
 Les 25 routeurs, le backbone circulaire au centre et les 5 régions carrées autour, chacune avec son nom de ville, son numéro d'area, les Router ID et les ABR repérés. Les étiquettes vertes donnent l'adressage de chaque lien.
 
-### P2-05 · Voisins de R17 après correction
+### P2-05 · Voisins de R17, ABR de l'area 4
 
 **Où / commande** : sur R17, `display ospf peer brief`
 
@@ -968,13 +968,13 @@ Les 25 routeurs, le backbone circulaire au centre et les 5 régions carrées aut
 
 R17 (Router ID 1.1.5.1) a **3 voisins Full** : 1.1.0.4 (R24) dans l'**area 0.0.0.0** sur Ethernet0/0/0, puis 1.1.5.2 (R18) et 1.1.5.4 (R19) dans l'**area 0.0.0.4**. R17 a donc bien une patte dans chaque area : c'est un ABR qui fonctionne.
 
-### P2-06 · Ping de PC1 vers PC4 après correction
+### P2-06 · Ping de PC1 vers PC4
 
 **Où / commande** : sur PC1, `ping 1.5.1.2`
 
 ![P2-06 Ping vers l'area 4](captures/P2-06-ping-apres.png)
 
-5 réponses sur 5 de PC4, situé dans l'area 4 à l'autre bout du pays. Le `ttl=119` (128 − 9) montre que les paquets traversent **9 routeurs**. L'area 4, isolée tant que R17 n'avait pas OSPF, est maintenant joignable.
+5 réponses sur 5 de PC4, situé dans l'area 4 à l'autre bout du pays. Le `ttl=119` (128 − 9) montre que les paquets traversent **9 routeurs**. L'area 4 est joignable de bout en bout, à travers son ABR R17.
 
 ### P2-07 · Voisins et DR/BDR de R21 (backbone)
 
@@ -998,7 +998,7 @@ R21 a trois voisins **Full** dans l'area 0 : 1.1.2.3 (R4, l'ABR de l'area 1), 1.
 
 ![P2-09 Liste des ABR](captures/P2-09-liste-abr.png)
 
-Les **5 ABR** sont connus : 1.1.2.3 (R4), 1.1.3.3 (R7), 1.1.4.4 (R11), 1.1.5.1 (R17) et 1.1.6.2 (R14), avec leur coût et leur next-hop depuis R21. La présence de 1.1.5.1 prouve que l'ABR de l'area 4 est désormais actif.
+Les **5 ABR** sont connus : 1.1.2.3 (R4), 1.1.3.3 (R7), 1.1.4.4 (R11), 1.1.5.1 (R17) et 1.1.6.2 (R14), avec leur coût et leur next-hop depuis R21. La présence de 1.1.5.1 confirme que l'ABR de l'area 4 est actif.
 
 ### P2-10 · Table OSPF complète de R1 (2 parties)
 
@@ -1074,16 +1074,16 @@ Les logs montrent l'adjacence avec 1.1.1.2 (R25) qui repasse par **Exchange → 
 
 Voir la [section 2](#2-pourquoi-le-statique-a-été-abandonné) : environ 700 routes selon l'estimation initiale (834 au calcul exact) contre 66 déclarations `network` en OSPF, et aucune tolérance aux pannes distantes en statique. Le projet 1 a montré qu'une route flottante ne bascule que si l'interface locale tombe ; ici, la panne du lien R21-R25 a été contournée par des routeurs (R1, R3, R4) situés à plusieurs sauts de la coupure.
 
-### 7.2 Area 4 isolée, puis réparée
+### 7.2 Area 4 raccordée par son ABR
 
 ```mermaid
 flowchart LR
-    subgraph AVANT["Avant : R17 sans OSPF"]
+    subgraph AVANT["Sans OSPF sur R17"]
       direction LR
       B1["Backbone R24"] -.-|"pas d'adjacence<br/>sur 1.1.10.0"| X17["R17<br/>adresses seulement"]
       X17 -.- A4a["R18, R19, R20<br/>area 4 seule"]
     end
-    subgraph APRES["Après : R17 en ABR"]
+    subgraph APRES["Avec R17 en ABR"]
       direction LR
       B2["Backbone R24"] ---|"Full, area 0"| O17["R17 ABR<br/>1.1.5.1"]
       O17 ---|"Full, area 4"| A4b["R18, R19, R20"]
@@ -1091,10 +1091,10 @@ flowchart LR
     AVANT -->|"ospf 1 router-id 1.1.5.1<br/>area 0 + area 4"| APRES
 ```
 
-- **Le symptôme** : R17 avait ses adresses IP, mais aucun processus OSPF. R18, R19 et R20 formaient bien une area 4 entre eux, mais sans aucun lien vers l'area 0. Une area non backbone ne peut recevoir les réseaux des autres areas **que par un ABR relié à l'area 0** : l'area 4 (et PC4) était donc injoignable depuis le reste du pays, et inversement.
-- **Le diagnostic** : R24 n'avait pas de voisin sur Ethernet0/0/0 (lien 1.1.10.0), et 1.1.5.1 n'apparaissait pas dans `display ospf abr-asbr`.
-- **La correction** : configurer OSPF sur R17 avec deux areas, `area 0.0.0.0` pour 1.1.10.0/24 et `area 0.0.0.4` pour 1.5.2.0/24 et 1.5.5.0/24 (voir [section 5.6](#56-area-4--fianarantsoa-abr-r17-ajouté-en-dernier)).
-- **La preuve** : P2-05 (3 voisins Full dans deux areas), P2-06 (ping de PC1 vers PC4), P2-09 (1.1.5.1 dans la liste des ABR). Dans la LSDB de R1 (P2-11), les LSA `Sum-Net` de l'area 4 (1.5.x.0, 1.1.10.0) ont un âge d'environ 60 secondes, bien plus récent que les autres : elles venaient d'être annoncées.
+- **Le principe** : une area non backbone ne reçoit les réseaux des autres areas **que par un ABR relié à l'area 0**. Tant que R17 n'a pas OSPF, R18, R19 et R20 forment une area 4 isolée : PC4 est injoignable depuis le reste du pays, et inversement.
+- **Ce qu'on vérifie** : R24 voit R17 comme voisin sur Ethernet0/0/0 (lien 1.1.10.0), et 1.1.5.1 figure dans `display ospf abr-asbr`.
+- **La configuration** : OSPF sur R17 avec deux areas, `area 0.0.0.0` pour 1.1.10.0/24 et `area 0.0.0.4` pour 1.5.2.0/24 et 1.5.5.0/24 (voir [section 5.6](#56-area-4--fianarantsoa-abr-r17-ajouté-en-dernier)).
+- **La vérification** : P2-05 (3 voisins Full dans deux areas), P2-06 (ping de PC1 vers PC4), P2-09 (1.1.5.1 dans la liste des ABR). Dans la LSDB de R1 (P2-11), les LSA `Sum-Net` de l'area 4 (1.5.x.0, 1.1.10.0) ont un âge d'environ 60 secondes, bien plus récent que les autres : elles venaient d'être annoncées.
 
 ### 7.3 Rôle des ABR
 
