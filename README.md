@@ -45,6 +45,15 @@ flowchart LR
 | 1 | [Trois routeurs en routage statique redondant](projets/01-trois-routeurs-statique/README.md) | 3 | Routes statiques, ECMP, routes flottantes, panne et rétablissement | 10 |
 | 2 | [Réseau national Madagascar en OSPF multi-area](projets/02-madagascar-ospf-multiarea/README.md) | 25 | Area 0 et 5 areas, ABR, LSDB, LSA type 3, convergence | 16 |
 
+## Suite : supervision et détection de pannes
+
+Le réseau du projet 2 est repris dans un dépôt séparé,
+[**supervision-ensp-zabbix**](https://github.com/FreddyMahery/supervision-ensp-zabbix) :
+les 25 routeurs sont supervisés par Zabbix (SNMP et syslog), 12 pannes sont provoquées
+(lien du backbone coupé, routeur isolé, lien instable, pic de trafic), puis détectées en Python
+(règle de seuil contre IsolationForest) et les alarmes sont regroupées par voisinage dans la topologie.
+C'est la mise en pratique du dernier point de la section « Lien avec ma recherche de mémoire » ci-dessous.
+
 ## Fiches de cours
 
 | Fiche | Contenu |
@@ -115,7 +124,7 @@ Ces labs, réalisés seul en Master 1 MISA, en sont la base pratique :
 
 - Ils m'ont permis de maîtriser le fonctionnement d'un réseau routé réel (Huawei VRP, OSPF multi-area) et de comparer concrètement routage statique et routage dynamique : 834 routes manuelles contre 66 déclarations OSPF, et une reprise automatique après la coupure d'un lien.
 - Ils produisent le type de données qu'une approche fondée sur l'IA exploite : tables de routage, LSDB, états des voisins, événements de panne et de convergence.
-- Ils forment un banc d'essai reproductible (fichiers eNSP fournis) pour tester ensuite des scripts d'automatisation ou des modèles de détection d'anomalies et de prédiction de pannes.
+- Ils forment un banc d'essai reproductible (fichiers eNSP fournis) pour tester ensuite des scripts d'automatisation ou des modèles de détection d'anomalies et de prédiction de pannes. C'est ce que fait la [suite de ce projet](https://github.com/FreddyMahery/supervision-ensp-zabbix).
 
 **Ce que j'ai appris :** organiser un grand réseau en zones ; un plan d'adressage lisible facilite le dépannage ; vérifier la configuration enregistrée, pas seulement le schéma.
 
