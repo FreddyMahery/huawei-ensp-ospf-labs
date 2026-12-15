@@ -982,7 +982,7 @@ R17 (Router ID 1.1.5.1) a **3 voisins Full** : 1.1.0.4 (R24) dans l'**area 0.0.0
 
 ![P2-07 Voisins de R21](captures/P2-07-backbone-R21.png)
 
-R21 a trois voisins **Full** dans l'area 0 : 1.1.2.3 (R4, l'ABR de l'area 1), 1.1.0.2 (R25) et 1.1.0.5 (R23). Chaque lien Ethernet a son DR et son BDR : sur chaque segment, le DR est le routeur au **plus grand Router ID** (R4 1.1.2.3, R25 1.1.0.2 et R23 1.1.0.5 sont DR face à R21 1.1.0.1, qui est BDR), ce qui confirme la règle d'élection à priorité égale.
+R21 a trois voisins **Full** dans l'area 0 : 1.1.2.3 (R4, l'ABR de l'area 1), 1.1.0.2 (R25) et 1.1.0.5 (R23). Chaque lien Ethernet a son DR et son BDR : sur chaque segment, le DR est le routeur au **plus grand Router ID** (R4 1.1.2.3, R25 1.1.0.2 et R23 1.1.0.5 sont DR face à R21 1.1.0.1, qui est BDR), ce qui est cohérent avec la règle d'élection à priorité égale. L'élection n'étant pas préemptive, l'ordre de démarrage des routeurs peut aussi décider du DR : ici, les deux vont dans le même sens.
 
 ### P2-08 · R4 est bien un ABR
 
